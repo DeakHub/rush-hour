@@ -147,8 +147,7 @@ public class Main {
                     "Hiba a pálya betöltésekor: "
                             + exception.getMessage()
             );
-        }
-        catch (SQLException exception) {
+        } catch (SQLException exception) {
             System.out.println(
                     "Adatbázis hiba: " + exception.getMessage()
             );
