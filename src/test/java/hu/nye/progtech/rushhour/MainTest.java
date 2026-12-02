@@ -32,7 +32,7 @@ class MainTest {
                     output, true, StandardCharsets.UTF_8
             ));
 
-            Main.main(new String[0]);
+            Main.main();
 
             String result = output.toString(
                     StandardCharsets.UTF_8

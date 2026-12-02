@@ -42,7 +42,7 @@ public class Board {
                 );
             }
 
-            if (!isVehicleInsideBoard(vehicle)) {
+            if (isVehicleInsideBoard(vehicle)) {
                 throw new IllegalArgumentException(
                         "A jármű a pályán kívülre kerül."
                 );
@@ -69,13 +69,12 @@ public class Board {
 
         if (vehicle.getOrientation() == Orientation.HORIZONTAL) {
 
-            return vehicle.getRow() < rows
-                    && vehicle.getColumn() + vehicle.getLength()
-                    <= columns;
+            return vehicle.getRow() >= rows
+                    || vehicle.getColumn() + vehicle.getLength() > columns;
         }
 
-        return vehicle.getColumn() < columns
-                && vehicle.getRow() + vehicle.getLength() <= rows;
+        return vehicle.getColumn() >= columns
+                || vehicle.getRow() + vehicle.getLength() > rows;
     }
 
     private boolean vehiclesOverlap(
@@ -189,7 +188,7 @@ public class Board {
             Vehicle intermediateVehicle =
                     selectedVehicle.move(direction * distance);
 
-            if (!isVehicleInsideBoard(intermediateVehicle)) {
+            if (isVehicleInsideBoard(intermediateVehicle)) {
                 throw new IllegalArgumentException(
                         "A jármű nem hagyhatja el a pályát."
                 );
