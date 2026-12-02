@@ -99,8 +99,8 @@ public class Main {
             BoardRenderer renderer = new BoardRenderer();
 
             System.out.println();
-            System.out.println("Játékos: " + game.getHumanPlayer().getName());
-            System.out.println("Ellenfél: " + game.getComputerPlayer().getName());
+            System.out.println("Játékos: " + game.getHumanPlayer().getName() + " (A autó)");
+            System.out.println("Ellenfél: " + game.getComputerPlayer().getName() + " (B autó)");
             System.out.println();
             System.out.println("Kezdőpálya:");
             System.out.println(renderer.render(board));
