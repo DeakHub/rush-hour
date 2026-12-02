@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="hu"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Game.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">rush-hour</a> &gt; <a href="index.source.html" class="el_package">hu.nye.progtech.rushhour.service</a> &gt; <span class="el_source">Game.java</span></div><h1>Game.java</h1><pre class="source lang-java linenums">
+package hu.nye.progtech.rushhour.service;
+
+import hu.nye.progtech.rushhour.model.Board;
+import hu.nye.progtech.rushhour.model.Player;
+import hu.nye.progtech.rushhour.model.Vehicle;
+import hu.nye.progtech.rushhour.model.Exit;
+import hu.nye.progtech.rushhour.model.PlayerType;
+
+import java.util.Objects;
+import java.util.Random;
+import java.util.ArrayList;
+import java.util.List;
+
+public class Game {
+
+    private Board board;
+    private final Player humanPlayer;
+    private final Player computerPlayer;
+    private boolean finished;
+    private Player winner;
+
+    private final Exit humanExit;
+    private final Exit computerExit;
+
+<span class="fc" id="L26">    private boolean humanTurn = true; //Ez jelzi, hogy éppen az emberi játékos következik-e.</span>
+
+
+    public Game(
+            Board board,
+            Player humanPlayer,
+            Player computerPlayer,
+            Exit humanExit,
+            Exit computerExit
+<span class="fc" id="L35">    ) {</span>
+
+<span class="fc" id="L37">        this.board = Objects.requireNonNull(board);</span>
+<span class="fc" id="L38">        this.humanPlayer = Objects.requireNonNull(humanPlayer);</span>
+<span class="fc" id="L39">        this.computerPlayer = Objects.requireNonNull(computerPlayer);</span>
+<span class="fc" id="L40">        this.finished = false;</span>
+<span class="fc" id="L41">        this.winner = null;</span>
+<span class="fc" id="L42">        this.humanExit = Objects.requireNonNull(humanExit);</span>
+<span class="fc" id="L43">        this.computerExit = Objects.requireNonNull(computerExit);</span>
+
+<span class="fc bfc" id="L45" title="All 2 branches covered.">        if (humanPlayer.getType() != PlayerType.HUMAN) {</span>
+<span class="fc" id="L46">            throw new IllegalArgumentException(</span>
+                    &quot;Az első játékosnak emberi játékosnak kell lennie.&quot;
+            );
+        }
+
+<span class="pc bpc" id="L51" title="1 of 2 branches missed.">        if (computerPlayer.getType() != PlayerType.COMPUTER) {</span>
+<span class="nc" id="L52">            throw new IllegalArgumentException(</span>
+                    &quot;A második játékosnak számítógépnek kell lennie.&quot;
+            );
+        }
+
+<span class="fc bfc" id="L57" title="All 2 branches covered.">        if (humanPlayer.getTargetVehicleId().equals(</span>
+<span class="fc" id="L58">                computerPlayer.getTargetVehicleId()</span>
+        )) {
+<span class="fc" id="L60">            throw new IllegalArgumentException(</span>
+                    &quot;A játékosok céljárműveinek különbözniük kell.&quot;
+            );
+        }
+<span class="fc" id="L64">    }</span>
+
+    public Board getBoard() {
+<span class="fc" id="L67">        return board;</span>
+    }
+
+    public Player getHumanPlayer() {
+<span class="fc" id="L71">        return humanPlayer;</span>
+    }
+
+    public Player getComputerPlayer() {
+<span class="fc" id="L75">        return computerPlayer;</span>
+    }
+
+    public boolean isFinished() {
+<span class="fc" id="L79">        return finished;</span>
+    }
+
+    public Player getWinner() {
+<span class="fc" id="L83">        return winner;</span>
+    }
+
+    public boolean isHumanTurn() {
+<span class="fc" id="L87">        return humanTurn;</span>
+    }
+
+<span class="fc" id="L90">    private record PossibleMove(</span>
+            String vehicleId,
+            int steps,
+            Board resultingBoard
+    ) {
+    }
+
+    private List&lt;PossibleMove&gt; findPossibleMoves() {
+
+<span class="fc" id="L99">        List&lt;PossibleMove&gt; possibleMoves = new ArrayList&lt;&gt;();</span>
+
+<span class="fc bfc" id="L101" title="All 2 branches covered.">        for (Vehicle vehicle : board.getVehicles()) {</span>
+
+<span class="fc bfc" id="L103" title="All 2 branches covered.">            if (vehicle.getId().equals(</span>
+<span class="fc" id="L104">                    humanPlayer.getTargetVehicleId())) {</span>
+<span class="fc" id="L105">                continue;</span>
+            }
+
+<span class="fc" id="L108">            Exit exit = null;</span>
+
+<span class="pc bpc" id="L110" title="1 of 2 branches missed.">            if (vehicle.getId().equals(humanPlayer.getTargetVehicleId())) {</span>
+<span class="nc" id="L111">                exit = humanExit;</span>
+<span class="pc bpc" id="L112" title="1 of 2 branches missed.">            } else if (vehicle.getId().equals(computerPlayer.getTargetVehicleId())) {</span>
+<span class="fc" id="L113">                exit = computerExit;</span>
+            }
+
+<span class="fc bfc" id="L116" title="All 2 branches covered.">            for (int steps = -5; steps &lt;= 5; steps++) {</span>
+
+<span class="fc bfc" id="L118" title="All 2 branches covered.">                if (steps == 0) {</span>
+<span class="fc" id="L119">                    continue;</span>
+                }
+
+                try {
+                    Board resultingBoard;
+
+<span class="pc bpc" id="L125" title="1 of 2 branches missed.">                    if (exit != null) {</span>
+<span class="fc" id="L126">                        resultingBoard = board.moveVehicle(</span>
+<span class="fc" id="L127">                                vehicle.getId(), steps, exit</span>
+                        );
+                    } else {
+<span class="nc" id="L130">                        resultingBoard = board.moveVehicle(</span>
+<span class="nc" id="L131">                                vehicle.getId(), steps</span>
+                        );
+                    }
+
+<span class="fc" id="L135">                    possibleMoves.add(new PossibleMove(</span>
+<span class="fc" id="L136">                            vehicle.getId(), steps, resultingBoard</span>
+                    ));
+
+<span class="fc" id="L139">                } catch (IllegalArgumentException exception) {</span>
+                    // Ez a lépés nem szabályos, ezért kihagyjuk.
+<span class="fc" id="L141">                }</span>
+            }
+<span class="fc" id="L143">        }</span>
+
+<span class="fc" id="L145">        return possibleMoves;</span>
+    }
+
+<span class="fc" id="L148">    private final Random random = new Random();</span>
+
+    public void moveVehicle(String vehicleId, int steps) {
+<span class="fc bfc" id="L151" title="All 2 branches covered.">        if (finished) {</span>
+<span class="fc" id="L152">            throw new IllegalStateException(&quot;A játék már véget ért.&quot;);</span>
+        }
+
+<span class="fc bfc" id="L155" title="All 2 branches covered.">        if (!humanTurn) {</span>
+<span class="fc" id="L156">            throw new IllegalStateException(&quot;Most nem az emberi játékos következik.&quot;);</span>
+        }
+
+<span class="fc" id="L159">        Exit exit = null;</span>
+
+<span class="fc bfc" id="L161" title="All 2 branches covered.">        if (humanPlayer.getTargetVehicleId().equals(vehicleId)) {</span>
+<span class="fc" id="L162">            exit = humanExit;</span>
+<span class="pc bpc" id="L163" title="1 of 2 branches missed.">        } else if (computerPlayer.getTargetVehicleId().equals(vehicleId)) {</span>
+<span class="nc" id="L164">            exit = computerExit;</span>
+        }
+
+<span class="pc bpc" id="L167" title="1 of 2 branches missed.">        if (exit != null) {</span>
+<span class="fc" id="L168">            board = board.moveVehicle(vehicleId, steps, exit);</span>
+        } else {
+<span class="nc" id="L170">            board = board.moveVehicle(vehicleId, steps);</span>
+        }
+
+<span class="fc" id="L173">        checkWinner();</span>
+
+<span class="fc bfc" id="L175" title="All 2 branches covered.">        if (!finished) {</span>
+<span class="fc" id="L176">            humanTurn = false;</span>
+        }
+<span class="fc" id="L178">    }</span>
+
+
+    private void checkWinner() {
+<span class="fc" id="L182">        boolean humanTargetExists = false;</span>
+<span class="fc" id="L183">        boolean computerTargetExists = false;</span>
+
+<span class="fc bfc" id="L185" title="All 2 branches covered.">        for (Vehicle vehicle : board.getVehicles()) {</span>
+<span class="fc bfc" id="L186" title="All 2 branches covered.">            if (vehicle.getId().equals(</span>
+<span class="fc" id="L187">                    humanPlayer.getTargetVehicleId())) {</span>
+<span class="fc" id="L188">                humanTargetExists = true;</span>
+            }
+
+<span class="fc bfc" id="L191" title="All 2 branches covered.">            if (vehicle.getId().equals(</span>
+<span class="fc" id="L192">                    computerPlayer.getTargetVehicleId())) {</span>
+<span class="fc" id="L193">                computerTargetExists = true;</span>
+            }
+<span class="fc" id="L195">        }</span>
+
+<span class="fc bfc" id="L197" title="All 2 branches covered.">        if (!humanTargetExists) {</span>
+<span class="fc" id="L198">            finishGame(humanPlayer);</span>
+<span class="fc bfc" id="L199" title="All 2 branches covered.">        } else if (!computerTargetExists) {</span>
+<span class="fc" id="L200">            finishGame(computerPlayer);</span>
+        }
+<span class="fc" id="L202">    }</span>
+
+
+    public void computerMove() {
+
+<span class="fc bfc" id="L207" title="All 2 branches covered.">        if (finished) {</span>
+<span class="fc" id="L208">            throw new IllegalStateException(</span>
+                    &quot;A játék már véget ért.&quot;
+            );
+        }
+
+<span class="pc bpc" id="L213" title="1 of 2 branches missed.">        if (humanTurn) {</span>
+<span class="nc" id="L214">            throw new IllegalStateException(</span>
+                    &quot;Most nem a számítógép következik.&quot;
+            );
+        }
+
+<span class="fc" id="L219">        List&lt;PossibleMove&gt; possibleMoves = findPossibleMoves();</span>
+
+<span class="pc bpc" id="L221" title="1 of 2 branches missed.">        if (possibleMoves.isEmpty()) {</span>
+<span class="nc" id="L222">            throw new IllegalStateException(</span>
+                    &quot;A számítógépnek nincs lehetséges lépése.&quot;
+            );
+        }
+
+<span class="fc" id="L227">        PossibleMove selectedMove = possibleMoves.get(</span>
+<span class="fc" id="L228">                random.nextInt(possibleMoves.size())</span>
+        );
+
+<span class="fc" id="L231">        board = selectedMove.resultingBoard();</span>
+
+<span class="fc" id="L233">        checkWinner();</span>
+
+<span class="fc bfc" id="L235" title="All 2 branches covered.">        if (!finished) {</span>
+<span class="fc" id="L236">            humanTurn = true;</span>
+        }
+<span class="fc" id="L238">    }</span>
+
+
+    public Exit getHumanExit() {
+<span class="fc" id="L242">        return humanExit;</span>
+    }
+
+    public Exit getComputerExit() {
+<span class="fc" id="L246">        return computerExit;</span>
+    }
+    public boolean isTargetVehicle(String vehicleId) {
+<span class="fc bfc" id="L249" title="All 2 branches covered.">        return humanPlayer.getTargetVehicleId().equals(vehicleId)</span>
+<span class="fc bfc" id="L250" title="All 2 branches covered.">                || computerPlayer.getTargetVehicleId().equals(vehicleId);</span>
+    }
+
+    public void finishGame(Player winningPlayer) {
+
+<span class="fc bfc" id="L255" title="All 2 branches covered.">        if (finished) {</span>
+<span class="fc" id="L256">            throw new IllegalStateException(</span>
+                    &quot;A játék már véget ért.&quot;
+            );
+        }
+
+<span class="pc bpc" id="L261" title="1 of 2 branches missed.">        if (winningPlayer == null) {</span>
+<span class="nc" id="L262">            throw new IllegalArgumentException(</span>
+                    &quot;A győztes nem lehet null.&quot;
+            );
+        }
+
+<span class="fc bfc" id="L267" title="All 2 branches covered.">        if (!winningPlayer.equals(humanPlayer)</span>
+<span class="fc bfc" id="L268" title="All 2 branches covered.">                &amp;&amp; !winningPlayer.equals(computerPlayer)) {</span>
+<span class="fc" id="L269">            throw new IllegalArgumentException(</span>
+                    &quot;A győztesnek a játék egyik játékosának kell lennie.&quot;
+            );
+        }
+
+<span class="fc" id="L274">        winner = winningPlayer;</span>
+<span class="fc" id="L275">        finished = true;</span>
+<span class="fc" id="L276">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

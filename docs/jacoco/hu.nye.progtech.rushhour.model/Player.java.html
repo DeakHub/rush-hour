@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="hu"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Player.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">rush-hour</a> &gt; <a href="index.source.html" class="el_package">hu.nye.progtech.rushhour.model</a> &gt; <span class="el_source">Player.java</span></div><h1>Player.java</h1><pre class="source lang-java linenums">package hu.nye.progtech.rushhour.model;
+
+import java.util.Objects;
+
+public class Player {
+
+    private final String name;
+    private final PlayerType type;
+    private final String targetVehicleId;
+
+    public Player(
+            String name,
+            PlayerType type,
+            String targetVehicleId
+<span class="fc" id="L15">    ) {</span>
+
+<span class="pc bpc" id="L17" title="1 of 4 branches missed.">        if (name == null || name.isBlank()) {</span>
+<span class="fc" id="L18">            throw new IllegalArgumentException(</span>
+                    &quot;A játékos neve nem lehet üres.&quot;
+            );
+        }
+
+<span class="pc bpc" id="L23" title="1 of 4 branches missed.">        if (targetVehicleId == null || targetVehicleId.isBlank()) {</span>
+<span class="fc" id="L24">            throw new IllegalArgumentException(</span>
+                    &quot;A céljármű azonosítója nem lehet üres.&quot;
+            );
+        }
+
+<span class="fc" id="L29">        this.name = name;</span>
+<span class="fc" id="L30">        this.type = Objects.requireNonNull(type);</span>
+<span class="fc" id="L31">        this.targetVehicleId = targetVehicleId;</span>
+<span class="fc" id="L32">    }</span>
+
+    public String getName() {
+<span class="fc" id="L35">        return name;</span>
+    }
+
+    public PlayerType getType() {
+<span class="fc" id="L39">        return type;</span>
+    }
+
+    public String getTargetVehicleId() {
+<span class="fc" id="L43">        return targetVehicleId;</span>
+    }
+
+    @Override
+    public boolean equals(Object object) {
+
+<span class="fc bfc" id="L49" title="All 2 branches covered.">        if (this == object) {</span>
+<span class="fc" id="L50">            return true;</span>
+        }
+
+<span class="pc bpc" id="L53" title="1 of 2 branches missed.">        if (!(object instanceof Player player)) {</span>
+<span class="nc" id="L54">            return false;</span>
+        }
+
+<span class="pc bpc" id="L57" title="1 of 4 branches missed.">        return name.equals(player.name)</span>
+                &amp;&amp; type == player.type
+<span class="pc bpc" id="L59" title="1 of 2 branches missed.">                &amp;&amp; targetVehicleId.equals(player.targetVehicleId);</span>
+    }
+
+    @Override
+    public int hashCode() {
+<span class="nc" id="L64">        return Objects.hash(name, type, targetVehicleId);</span>
+    }
+
+    @Override
+    public String toString() {
+<span class="nc" id="L69">        return &quot;Player{&quot; +</span>
+                &quot;name='&quot; + name + '\'' +
+                &quot;, type=&quot; + type +
+                &quot;, targetVehicleId='&quot; + targetVehicleId + '\'' +
+                '}';
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

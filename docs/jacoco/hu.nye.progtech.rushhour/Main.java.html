@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="hu"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Main.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">rush-hour</a> &gt; <a href="index.source.html" class="el_package">hu.nye.progtech.rushhour</a> &gt; <span class="el_source">Main.java</span></div><h1>Main.java</h1><pre class="source lang-java linenums">
+package hu.nye.progtech.rushhour;
+
+import hu.nye.progtech.rushhour.model.Board;
+import hu.nye.progtech.rushhour.persistence.BoardFileLoader;
+import hu.nye.progtech.rushhour.ui.BoardRenderer;
+import hu.nye.progtech.rushhour.model.Exit;
+import hu.nye.progtech.rushhour.model.Orientation;
+import hu.nye.progtech.rushhour.model.Player;
+import hu.nye.progtech.rushhour.model.PlayerType;
+import hu.nye.progtech.rushhour.service.Game;
+
+//SQLite adatbázis import
+import hu.nye.progtech.rushhour.database.DatabaseManager;
+import java.sql.SQLException;
+
+import java.io.IOException;
+import java.util.Scanner;
+
+<span class="nc" id="L20">public class Main {</span>
+    // A Windows konzol UTF-8 kódolásának beállítása.
+    private static void configureConsole() {
+        try {
+<span class="pc bpc" id="L24" title="1 of 2 branches missed.">            if (System.getProperty(&quot;os.name&quot;).toLowerCase().contains(&quot;win&quot;)</span>
+<span class="pc bpc" id="L25" title="1 of 2 branches missed.">                    &amp;&amp; System.console() != null) {</span>
+
+<span class="nc" id="L27">                Process process = new ProcessBuilder(&quot;cmd&quot;, &quot;/c&quot;, &quot;chcp 65001&quot;)</span>
+<span class="nc" id="L28">                        .inheritIO()</span>
+<span class="nc" id="L29">                        .start();</span>
+
+<span class="nc" id="L31">                process.waitFor();</span>
+            }
+
+<span class="fc" id="L34">            System.setOut(new java.io.PrintStream(</span>
+                    System.out, true, java.nio.charset.StandardCharsets.UTF_8
+            ));
+
+<span class="fc" id="L38">            System.setErr(new java.io.PrintStream(</span>
+                    System.err, true, java.nio.charset.StandardCharsets.UTF_8
+            ));
+
+<span class="nc" id="L42">        } catch (Exception exception) {</span>
+<span class="nc" id="L43">            System.err.println(&quot;Nem sikerült beállítani a konzol kódolását.&quot;);</span>
+<span class="fc" id="L44">        }</span>
+<span class="fc" id="L45">    }</span>
+
+    public static void main(String[] args) {
+
+<span class="fc" id="L49">        configureConsole();</span>
+
+<span class="fc" id="L51">        System.out.println(&quot;==============================&quot;);</span>
+<span class="fc" id="L52">        System.out.println(&quot;          RUSH HOUR&quot;);</span>
+<span class="fc" id="L53">        System.out.println(&quot;==============================&quot;);</span>
+
+        try {
+<span class="fc" id="L56">            BoardFileLoader loader = new BoardFileLoader();</span>
+
+<span class="fc" id="L58">            Board board = loader.load(&quot;board.txt&quot;);</span>
+
+            //Játékos név megadás UTF-8 kódolással.
+<span class="fc" id="L61">            Scanner scanner = new Scanner(</span>
+                    System.in, java.nio.charset.StandardCharsets.UTF_8
+            );
+
+<span class="fc" id="L65">            System.out.print(&quot;Add meg a neved: &quot;);</span>
+<span class="fc" id="L66">            String playerName = scanner.nextLine();</span>
+
+<span class="fc" id="L68">            Player humanPlayer = new Player(</span>
+                    playerName,
+                    PlayerType.HUMAN,
+                    &quot;A&quot;
+            );
+
+<span class="fc" id="L74">            Player computerPlayer = new Player(</span>
+                    &quot;Számítógép&quot;,
+                    PlayerType.COMPUTER,
+                    &quot;B&quot;
+            );
+
+<span class="fc" id="L80">            Exit humanExit = new Exit(</span>
+                    &quot;A&quot;, 0, 11, Orientation.HORIZONTAL
+            );
+
+<span class="fc" id="L84">            Exit computerExit = new Exit(</span>
+                    &quot;B&quot;, 4, 0, Orientation.HORIZONTAL
+            );
+
+<span class="fc" id="L88">            Game game = new Game(</span>
+                    board,
+                    humanPlayer,
+                    computerPlayer,
+                    humanExit,
+                    computerExit
+            );
+
+<span class="fc" id="L96">            DatabaseManager databaseManager = new DatabaseManager();</span>
+<span class="fc" id="L97">            databaseManager.initializeDatabase();</span>
+
+<span class="fc" id="L99">            BoardRenderer renderer = new BoardRenderer();</span>
+
+<span class="fc" id="L101">            System.out.println();</span>
+<span class="fc" id="L102">            System.out.println(&quot;Játékos: &quot; + game.getHumanPlayer().getName());</span>
+<span class="fc" id="L103">            System.out.println(&quot;Ellenfél: &quot; + game.getComputerPlayer().getName());</span>
+<span class="fc" id="L104">            System.out.println();</span>
+<span class="fc" id="L105">            System.out.println(&quot;Kezdőpálya:&quot;);</span>
+<span class="fc" id="L106">            System.out.println(renderer.render(board));</span>
+
+
+<span class="pc bpc" id="L109" title="1 of 2 branches missed.">            while (!game.isFinished()) {</span>
+
+<span class="fc" id="L111">                System.out.println();</span>
+<span class="fc" id="L112">                System.out.println(&quot;Te következel!&quot;);</span>
+<span class="fc" id="L113">                System.out.print(&quot;Melyik járművet szeretnéd mozgatni? (0 = kilépés): &quot;);</span>
+
+<span class="fc" id="L115">                String vehicleId = scanner.nextLine();</span>
+
+<span class="fc bfc" id="L117" title="All 2 branches covered.">                if (vehicleId.equals(&quot;0&quot;)) {</span>
+<span class="fc" id="L118">                    System.out.println(&quot;Kiléptél a játékból.&quot;);</span>
+<span class="fc" id="L119">                    break;</span>
+                }
+
+<span class="fc" id="L122">                System.out.print(&quot;Hány mezővel szeretnéd mozgatni? &quot;);</span>
+
+                int steps;
+
+                try {
+<span class="fc" id="L127">                    steps = Integer.parseInt(scanner.nextLine());</span>
+<span class="fc" id="L128">                } catch (NumberFormatException exception) {</span>
+<span class="fc" id="L129">                    System.out.println(&quot;Hibás lépésszám! Próbáld újra.&quot;);</span>
+<span class="fc" id="L130">                    continue;</span>
+<span class="fc" id="L131">                }</span>
+
+                try {
+<span class="nc" id="L134">                    game.moveVehicle(vehicleId, steps);</span>
+
+<span class="nc" id="L136">                    System.out.println();</span>
+<span class="nc" id="L137">                    System.out.println(&quot;Sikeres lépés!&quot;);</span>
+<span class="nc" id="L138">                    System.out.println(renderer.render(game.getBoard()));</span>
+
+<span class="nc bnc" id="L140" title="All 2 branches missed.">                    if (game.isFinished()) {</span>
+<span class="nc" id="L141">                        break;</span>
+                    }
+
+<span class="nc" id="L144">                    System.out.println();</span>
+<span class="nc" id="L145">                    System.out.println(&quot;A számítógép következik...&quot;);</span>
+
+<span class="nc" id="L147">                    game.computerMove();</span>
+
+<span class="nc" id="L149">                    System.out.println(&quot;A számítógép lépett:&quot;);</span>
+<span class="nc" id="L150">                    System.out.println(renderer.render(game.getBoard()));</span>
+
+<span class="fc" id="L152">                } catch (IllegalArgumentException exception) {</span>
+<span class="fc" id="L153">                    System.out.println(&quot;Érvénytelen lépés: &quot;</span>
+<span class="fc" id="L154">                            + exception.getMessage());</span>
+<span class="nc" id="L155">                } catch (IllegalStateException exception) {</span>
+<span class="nc" id="L156">                    System.out.println(exception.getMessage());</span>
+<span class="nc" id="L157">                    break;</span>
+<span class="pc" id="L158">                }</span>
+<span class="fc" id="L159">            }</span>
+
+
+<span class="pc bpc" id="L162" title="1 of 2 branches missed.">            if (game.getWinner() != null) {</span>
+<span class="nc" id="L163">                System.out.println();</span>
+<span class="nc" id="L164">                System.out.println(&quot;A játék győztese: &quot;</span>
+<span class="nc" id="L165">                        + game.getWinner().getName());</span>
+
+<span class="nc" id="L167">                databaseManager.recordWin(game.getWinner().getName());</span>
+
+<span class="nc" id="L169">                System.out.println();</span>
+<span class="nc" id="L170">                databaseManager.printHighScores();</span>
+            }
+
+
+<span class="nc" id="L174">        } catch (IOException exception) {</span>
+
+<span class="nc" id="L176">            System.out.println(</span>
+                    &quot;Hiba a pálya betöltésekor: &quot;
+<span class="nc" id="L178">                            + exception.getMessage()</span>
+            );
+<span class="nc" id="L180">        } catch (SQLException exception) {</span>
+<span class="nc" id="L181">            System.out.println(</span>
+<span class="nc" id="L182">                    &quot;Adatbázis hiba: &quot; + exception.getMessage()</span>
+            );
+<span class="pc" id="L184">        }</span>
+<span class="fc" id="L185">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
