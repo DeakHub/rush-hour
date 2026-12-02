@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class MainTest {
 
     @Test
-    void shouldStartAndExitGame() throws Exception {
+    void shouldStartAndExitGame() {
 
         InputStream originalIn = System.in;
         PrintStream originalOut = System.out;
