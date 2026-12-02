@@ -53,6 +53,19 @@ A `0` megadásával a játékból ki lehet lépni.
 
 A játék SQLite adatbázisban tárolja a játékosok nevét és győzelmeik számát. A toplista a játék végén jelenik meg.
 
+## Tesztlefedettség
+
+A projekt tesztlefedettségének mérésére JaCoCo-t használtam.
+
+- Utasításlefedettség: **88%**
+- Elágazáslefedettség: **80%**
+
+A jelentés elkészítése:
+
+```bash
+mvn clean test jacoco:report
+```
+
 ## Fejlesztői környezet
 
 - JDK: Eclipse Temurin 21
