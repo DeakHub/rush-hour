@@ -18,16 +18,17 @@ import java.io.IOException;
 import java.util.Scanner;
 
 public class Main {
-    // A konzol UTF-8 kódolásának beállítása.
+    // A Windows konzol UTF-8 kódolásának beállítása.
     private static void configureConsole() {
-
         try {
-            if (System.getProperty("os.name").toLowerCase().contains("win")) {
-                new ProcessBuilder("cmd", "/c", "chcp 65001")
-                        .redirectOutput(ProcessBuilder.Redirect.DISCARD)
-                        .redirectError(ProcessBuilder.Redirect.DISCARD)
-                        .start()
-                        .waitFor();
+            if (System.getProperty("os.name").toLowerCase().contains("win")
+                    && System.console() != null) {
+
+                Process process = new ProcessBuilder("cmd", "/c", "chcp 65001")
+                        .inheritIO()
+                        .start();
+
+                process.waitFor();
             }
 
             System.setOut(new java.io.PrintStream(
@@ -43,7 +44,7 @@ public class Main {
         }
     }
 
-    public static void main() {
+    public static void main(String[] args) {
 
         configureConsole();
 
