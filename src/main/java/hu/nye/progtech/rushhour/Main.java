@@ -18,8 +18,34 @@ import java.io.IOException;
 import java.util.Scanner;
 
 public class Main {
+    // A konzol UTF-8 kódolásának beállítása.
+    private static void configureConsole() {
+
+        try {
+            if (System.getProperty("os.name").toLowerCase().contains("win")) {
+                new ProcessBuilder("cmd", "/c", "chcp 65001")
+                        .redirectOutput(ProcessBuilder.Redirect.DISCARD)
+                        .redirectError(ProcessBuilder.Redirect.DISCARD)
+                        .start()
+                        .waitFor();
+            }
+
+            System.setOut(new java.io.PrintStream(
+                    System.out, true, java.nio.charset.StandardCharsets.UTF_8
+            ));
+
+            System.setErr(new java.io.PrintStream(
+                    System.err, true, java.nio.charset.StandardCharsets.UTF_8
+            ));
+
+        } catch (Exception exception) {
+            System.err.println("Nem sikerült beállítani a konzol kódolását.");
+        }
+    }
 
     public static void main(String[] args) {
+
+        configureConsole();
 
         System.out.println("==============================");
         System.out.println("          RUSH HOUR");
@@ -30,7 +56,10 @@ public class Main {
 
             Board board = loader.load("board.txt");
 
-            Scanner scanner = new Scanner(System.in);
+            //Játékos név megadás UTF-8 kódolással.
+            Scanner scanner = new Scanner(
+                    System.in, java.nio.charset.StandardCharsets.UTF_8
+            );
 
             System.out.print("Add meg a neved: ");
             String playerName = scanner.nextLine();

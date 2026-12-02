@@ -17,7 +17,7 @@ public class Board {
 
         if (rows <= 0 || columns <= 0) {
             throw new IllegalArgumentException(
-                    "Board dimensions must be positive."
+                    "A pálya méreteinek pozitívnak kell lenniük."
             );
         }
 
@@ -38,13 +38,13 @@ public class Board {
 
             if (!vehicleIds.add(vehicle.getId())) {
                 throw new IllegalArgumentException(
-                        "Vehicle IDs must be unique."
+                        "A járművek azonosítóinak egyedinek kell lenniük."
                 );
             }
 
             if (!isVehicleInsideBoard(vehicle)) {
                 throw new IllegalArgumentException(
-                        "Vehicle is outside the board."
+                        "A jármű a pályán kívülre kerül."
                 );
             }
         }
@@ -58,7 +58,7 @@ public class Board {
                         vehicles.get(j)
                 )) {
                     throw new IllegalArgumentException(
-                            "Vehicles cannot overlap."
+                            "A járművek nem fedhetik át egymást."
                     );
                 }
             }
@@ -120,7 +120,7 @@ public class Board {
         if (row < 0 || row >= rows
                 || column < 0 || column >= columns) {
             throw new IllegalArgumentException(
-                    "Cell is outside the board."
+                    "A mező a pályán kívül található."
             );
         }
 
@@ -163,7 +163,7 @@ public class Board {
 
         if (steps == 0) {
             throw new IllegalArgumentException(
-                    "Movement cannot be zero."
+                    "A lépésszám nem lehet nulla."
             );
         }
 
@@ -178,7 +178,7 @@ public class Board {
 
         if (selectedVehicle == null) {
             throw new IllegalArgumentException(
-                    "Vehicle not found: " + vehicleId
+                    "Nem található ilyen jármű: " + vehicleId
             );
         }
 
@@ -191,7 +191,7 @@ public class Board {
 
             if (!isVehicleInsideBoard(intermediateVehicle)) {
                 throw new IllegalArgumentException(
-                        "Vehicle cannot leave the board."
+                        "A jármű nem hagyhatja el a pályát."
                 );
             }
 
@@ -204,7 +204,7 @@ public class Board {
                 )) {
 
                     throw new IllegalArgumentException(
-                            "Movement is blocked by another vehicle."
+                            "A mozgást egy másik jármű akadályozza."
                     );
                 }
             }
@@ -232,7 +232,7 @@ public class Board {
 
         if (steps == 0) {
             throw new IllegalArgumentException(
-                    "Movement cannot be zero."
+                    "A lépésszám nem lehet nulla."
             );
         }
 
@@ -247,13 +247,13 @@ public class Board {
 
         if (selectedVehicle == null) {
             throw new IllegalArgumentException(
-                    "Vehicle not found: " + vehicleId
+                    "Nem található ilyen jármű: " + vehicleId
             );
         }
 
         if (!exit.getVehicleId().equals(vehicleId)) {
             throw new IllegalArgumentException(
-                    "This vehicle does not belong to this exit."
+                    "Ez a jármű nem ehhez a kijárathoz tartozik."
             );
         }
 
@@ -332,7 +332,7 @@ public class Board {
                 }
 
                 throw new IllegalArgumentException(
-                        "Vehicle cannot leave the board here."
+                        "A jármű ezen a helyen nem hagyhatja el a pályát."
                 );
             }
 
@@ -342,7 +342,7 @@ public class Board {
                 if (!otherVehicle.getId().equals(vehicleId)
                         && vehiclesOverlap(movedVehicle, otherVehicle)) {
                     throw new IllegalArgumentException(
-                            "Movement is blocked by another vehicle."
+                            "A mozgást egy másik jármű akadályozza."
                     );
                 }
             }

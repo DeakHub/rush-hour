@@ -22,9 +22,12 @@ class BoardRendererTest {
 
         String result = renderer.render(board);
 
-        assertTrue(result.contains("a b c"));
+        assertTrue(result.contains("   +-------+"));
         assertTrue(result.contains("1 | . . . |"));
         assertTrue(result.contains("2 | . . . |"));
+
+        // Az alsó keret ellenőrzése.
+        assertTrue(result.endsWith("   +-------+" + System.lineSeparator()));
     }
 
     @Test

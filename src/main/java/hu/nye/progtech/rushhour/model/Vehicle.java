@@ -15,19 +15,19 @@ public class Vehicle {
 
         if (id == null || id.isBlank()) {
             throw new IllegalArgumentException(
-                    "Vehicle ID must not be blank."
+                    "A jármű azonosítója nem lehet üres."
             );
         }
 
         if (length <= 0) {
             throw new IllegalArgumentException(
-                    "Vehicle length must be positive."
+                    "A jármű hosszának pozitívnak kell lennie."
             );
         }
 
         if (row < 0 || column < 0) {
             throw new IllegalArgumentException(
-                    "Vehicle position cannot be negative."
+                    "A jármű pozíciója nem lehet negatív."
             );
         }
 
@@ -62,7 +62,7 @@ public class Vehicle {
 
         if (steps == 0) {
             throw new IllegalArgumentException(
-                    "Movement cannot be zero."
+                    "A lépésszám nem lehet nulla."
             );
         }
 

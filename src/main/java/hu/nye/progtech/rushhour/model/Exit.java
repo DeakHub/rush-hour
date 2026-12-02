@@ -18,13 +18,13 @@ public class Exit {
     ) {
         if (vehicleId == null || vehicleId.isBlank()) {
             throw new IllegalArgumentException(
-                    "Vehicle ID must not be blank."
+                    "A jármű azonosítója nem lehet üres."
             );
         }
 
         if (row < 0 || column < 0) {
             throw new IllegalArgumentException(
-                    "Exit position cannot be negative."
+                    "A kijárat pozíciója nem lehet negatív."
             );
         }
 

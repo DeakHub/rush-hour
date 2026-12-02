@@ -33,13 +33,13 @@ public class BoardFileLoader {
             String dimensions = reader.readLine();
 
             if (dimensions == null) {
-                throw new IOException("Board file is empty.");
+                throw new IOException("A pályafájl üres.");
             }
 
             String[] size = dimensions.split(",");
 
             if (size.length != 2) {
-                throw new IOException("Invalid board dimensions.");
+                throw new IOException("Érvénytelen pályaméret.");
             }
 
             int rows = Integer.parseInt(size[0].trim());
@@ -59,7 +59,7 @@ public class BoardFileLoader {
 
                 if (data.length != 5) {
                     throw new IOException(
-                            "Invalid vehicle data: " + line
+                            "Érvénytelen járműadat: " + line
                     );
                 }
 
@@ -86,7 +86,7 @@ public class BoardFileLoader {
 
         } catch (IllegalArgumentException exception) {
             throw new IOException(
-                    "Invalid data in board file.",
+                    "Érvénytelen adatok a pályafájlban.",
                     exception
             );
         }

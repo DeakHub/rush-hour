@@ -16,13 +16,13 @@ public class Player {
 
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException(
-                    "Player name must not be blank."
+                    "A játékos neve nem lehet üres."
             );
         }
 
         if (targetVehicleId == null || targetVehicleId.isBlank()) {
             throw new IllegalArgumentException(
-                    "Target vehicle ID must not be blank."
+                    "A céljármű azonosítója nem lehet üres."
             );
         }
 

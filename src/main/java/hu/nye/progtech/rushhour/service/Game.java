@@ -44,13 +44,13 @@ public class Game {
 
         if (humanPlayer.getType() != PlayerType.HUMAN) {
             throw new IllegalArgumentException(
-                    "First player must be human."
+                    "Az első játékosnak emberi játékosnak kell lennie."
             );
         }
 
         if (computerPlayer.getType() != PlayerType.COMPUTER) {
             throw new IllegalArgumentException(
-                    "Second player must be computer."
+                    "A második játékosnak számítógépnek kell lennie."
             );
         }
 
@@ -58,7 +58,7 @@ public class Game {
                 computerPlayer.getTargetVehicleId()
         )) {
             throw new IllegalArgumentException(
-                    "Players must have different target vehicles."
+                    "A játékosok céljárműveinek különbözniük kell."
             );
         }
     }
@@ -149,11 +149,11 @@ public class Game {
 
     public void moveVehicle(String vehicleId, int steps) {
         if (finished) {
-            throw new IllegalStateException("The game is already finished.");
+            throw new IllegalStateException("A játék már véget ért.");
         }
 
         if (!humanTurn) {
-            throw new IllegalStateException("It is not the human player's turn.");
+            throw new IllegalStateException("Most nem az emberi játékos következik.");
         }
 
         Exit exit = null;
@@ -206,13 +206,13 @@ public class Game {
 
         if (finished) {
             throw new IllegalStateException(
-                    "The game is already finished."
+                    "A játék már véget ért."
             );
         }
 
         if (humanTurn) {
             throw new IllegalStateException(
-                    "It is not the computer player's turn."
+                    "Most nem a számítógép következik."
             );
         }
 
@@ -220,7 +220,7 @@ public class Game {
 
         if (possibleMoves.isEmpty()) {
             throw new IllegalStateException(
-                    "The computer has no possible moves."
+                    "A számítógépnek nincs lehetséges lépése."
             );
         }
 
@@ -254,20 +254,20 @@ public class Game {
 
         if (finished) {
             throw new IllegalStateException(
-                    "The game is already finished."
+                    "A játék már véget ért."
             );
         }
 
         if (winningPlayer == null) {
             throw new IllegalArgumentException(
-                    "Winner must not be null."
+                    "A győztes nem lehet null."
             );
         }
 
         if (!winningPlayer.equals(humanPlayer)
                 && !winningPlayer.equals(computerPlayer)) {
             throw new IllegalArgumentException(
-                    "Winner must be a player in this game."
+                    "A győztesnek a játék egyik játékosának kell lennie."
             );
         }
 

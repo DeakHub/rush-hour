@@ -42,16 +42,12 @@ public class BoardRenderer {
 
         StringBuilder result = new StringBuilder();
 
-        // Oszlopok betűjelzése.
-        result.append("   ");
+// A pálya felső és alsó keretének elkészítése.
+        String border = "   +" + "-".repeat(board.getColumns() * 2) + "-+";
 
-        for (int column = 0; column < board.getColumns(); column++) {
-            result.append((char) ('a' + column)).append(' ');
-        }
+        result.append(border).append(System.lineSeparator());
 
-        result.append(System.lineSeparator());
-
-        // Sorok és mezők megjelenítése.
+// Sorok és mezők megjelenítése.
         for (int row = 0; row < board.getRows(); row++) {
 
             result.append(String.format("%2d | ", row + 1));
@@ -62,6 +58,9 @@ public class BoardRenderer {
 
             result.append("|").append(System.lineSeparator());
         }
+
+// A pálya alsó keretének megjelenítése.
+        result.append(border).append(System.lineSeparator());
 
         return result.toString();
     }
