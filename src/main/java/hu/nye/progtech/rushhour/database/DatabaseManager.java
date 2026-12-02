@@ -61,7 +61,7 @@ public class DatabaseManager {
         String sql = """
             SELECT player_name, wins
             FROM high_scores
-            ORDER BY wins DESC, player_name ASC
+            ORDER BY wins DESC, player_name
             """;
 
         try (Connection connection = connect();
