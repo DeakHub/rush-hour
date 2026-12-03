@@ -60,6 +60,12 @@ public class Vehicle {
 
     public Vehicle move(int steps) {
 
+        if (steps < -2 || steps > 2) {
+            throw new IllegalArgumentException(
+                    "Egyszerre legfeljebb 2 mezőt lehet lépni (-2 és 2 között)."
+            );
+        }
+
         if (steps == 0) {
             throw new IllegalArgumentException(
                     "A lépésszám nem lehet nulla."

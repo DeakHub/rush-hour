@@ -108,7 +108,7 @@ class BoardTest {
         );
         assertThrows(
                 IllegalArgumentException.class,
-                () -> blockedBoard.moveVehicle("A", 3)
+                () -> blockedBoard.moveVehicle("A", 1)
         );
 
         Vehicle nearEdge = new Vehicle(
@@ -127,6 +127,20 @@ class BoardTest {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> board.moveVehicle("A", 0)
+        );
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> board.moveVehicle("A", 3)
+        );
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> board.moveVehicle("A", -3)
+        );
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> board.moveVehicle("A", 3, new Exit(
+                        "A", 1, 11, Orientation.HORIZONTAL
+                ))
         );
     }
 }

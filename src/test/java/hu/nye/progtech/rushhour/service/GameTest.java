@@ -88,6 +88,16 @@ class GameTest {
         Board board = new Board(6, 12, List.of(vehicle));
         Game game = createGame(board);
 
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> game.moveVehicle("A", 3)
+        );
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> game.moveVehicle("A", -3)
+        );
+        assertTrue(game.isHumanTurn());
+
         game.moveVehicle("A", 1);
 
         assertEquals(

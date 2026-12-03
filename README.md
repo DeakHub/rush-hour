@@ -53,6 +53,10 @@ A `0` megadásával a játékból ki lehet lépni.
 
 A játék SQLite adatbázisban tárolja a játékosok nevét és győzelmeik számát. A toplista a játék végén jelenik meg.
 
+## Naplózás
+
+A program Logback segítségével naplózza a fontosabb eseményeket a `logs/rushhour.log` fájlba. A naplózás többek között a játék indítását, a játékosok lépéseit, a pálya betöltését és az adatbázis-műveleteket rögzíti. A naplófájlok UTF-8 kódolásúak, a napi archívumokból az utolsó 7 nap marad meg.
+
 ## Tesztlefedettség
 
 A projekt tesztlefedettségének mérésére JaCoCo-t használtam.
@@ -71,3 +75,5 @@ mvn clean test jacoco:report
 - JDK: Eclipse Temurin 21
 - IDE: IntelliJ IDEA
 - Build rendszer: Maven
+
+

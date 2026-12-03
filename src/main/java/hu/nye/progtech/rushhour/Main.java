@@ -12,12 +12,19 @@ import hu.nye.progtech.rushhour.service.Game;
 
 //SQLite adatbázis import
 import hu.nye.progtech.rushhour.database.DatabaseManager;
+
+import java.nio.charset.StandardCharsets;
 import java.sql.SQLException;
 
 import java.io.IOException;
 import java.util.Scanner;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 public class Main {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(Main.class);
     // A Windows konzol UTF-8 kódolásának beállítása.
     private static void configureConsole() {
         try {
@@ -47,6 +54,7 @@ public class Main {
     public static void main(String[] args) {
 
         configureConsole();
+        LOGGER.info("A Rush Hour játék elindult.");
 
         System.out.println("==============================");
         System.out.println("          RUSH HOUR");
@@ -59,11 +67,12 @@ public class Main {
 
             //Játékos név megadás UTF-8 kódolással.
             Scanner scanner = new Scanner(
-                    System.in, java.nio.charset.StandardCharsets.UTF_8
+                    System.in, StandardCharsets.UTF_8
             );
 
             System.out.print("Add meg a neved: ");
             String playerName = scanner.nextLine();
+            LOGGER.info("Új játékos csatlakozott: {}", playerName);
 
             Player humanPlayer = new Player(
                     playerName,
@@ -104,6 +113,7 @@ public class Main {
             System.out.println();
             System.out.println("Kezdőpálya:");
             System.out.println(renderer.render(board));
+            LOGGER.info("A kezdőpálya megjelenítve.");
 
 
             while (!game.isFinished()) {
@@ -116,6 +126,7 @@ public class Main {
 
                 if (vehicleId.equals("0")) {
                     System.out.println("Kiléptél a játékból.");
+                    LOGGER.info("A játékos kilépett a játékból.");
                     break;
                 }
 
@@ -126,6 +137,7 @@ public class Main {
                 try {
                     steps = Integer.parseInt(scanner.nextLine());
                 } catch (NumberFormatException exception) {
+                    LOGGER.warn("A játékos nem egész számot adott meg lépésszámként.");
                     System.out.println("Hibás lépésszám! Próbáld újra.");
                     continue;
                 }
@@ -173,11 +185,13 @@ public class Main {
 
         } catch (IOException exception) {
 
+            LOGGER.error("Nem sikerült betölteni a pályát.", exception);
             System.out.println(
                     "Hiba a pálya betöltésekor: "
                             + exception.getMessage()
             );
         } catch (SQLException exception) {
+            LOGGER.error("Adatbázis-művelet közben hiba történt.", exception);
             System.out.println(
                     "Adatbázis hiba: " + exception.getMessage()
             );

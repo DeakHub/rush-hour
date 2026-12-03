@@ -13,7 +13,12 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 public class BoardFileLoader {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(BoardFileLoader.class);
 
     public Board load(String fileName) throws IOException {
 
@@ -21,6 +26,8 @@ public class BoardFileLoader {
                 getClass().getClassLoader().getResourceAsStream(fileName);
 
         if (inputStream == null) {
+            LOGGER.warn("A(z) {} pályafájl nem található, az alapértelmezett pálya töltődik be.",
+                    fileName);
             return createDefaultBoard();
         }
 
@@ -82,13 +89,20 @@ public class BoardFileLoader {
                 vehicles.add(vehicle);
             }
 
-            return new Board(rows, columns, vehicles);
+            Board board = new Board(rows, columns, vehicles);
+            LOGGER.info("A(z) {} pályafájl sikeresen betöltve. Járművek száma: {}",
+                    fileName, vehicles.size());
+            return board;
 
         } catch (IllegalArgumentException exception) {
+            LOGGER.error("Érvénytelen adatok a(z) {} pályafájlban.", fileName, exception);
             throw new IOException(
                     "Érvénytelen adatok a pályafájlban.",
                     exception
             );
+        } catch (IOException exception) {
+            LOGGER.error("Hiba a(z) {} pályafájl olvasásakor.", fileName, exception);
+            throw exception;
         }
     }
 

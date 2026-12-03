@@ -12,7 +12,12 @@ import java.util.Random;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 public class Game {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(Game.class);
 
     private Board board;
     private final Player humanPlayer;
@@ -113,7 +118,7 @@ public class Game {
                 exit = computerExit;
             }
 
-            for (int steps = -5; steps <= 5; steps++) {
+            for (int steps = -2; steps <= 2; steps++) {
 
                 if (steps == 0) {
                     continue;
@@ -164,12 +169,19 @@ public class Game {
             exit = computerExit;
         }
 
-        if (exit != null) {
-            board = board.moveVehicle(vehicleId, steps, exit);
-        } else {
-            board = board.moveVehicle(vehicleId, steps);
+        try {
+            if (exit != null) {
+                board = board.moveVehicle(vehicleId, steps, exit);
+            } else {
+                board = board.moveVehicle(vehicleId, steps);
+            }
+        } catch (IllegalArgumentException exception) {
+            LOGGER.warn("Érvénytelen játékoslépés: jármű={}, lépésszám={}",
+                    vehicleId, steps);
+            throw exception;
         }
 
+        LOGGER.info("A játékos lépett: jármű={}, lépésszám={}", vehicleId, steps);
         checkWinner();
 
         if (!finished) {
@@ -229,6 +241,8 @@ public class Game {
         );
 
         board = selectedMove.resultingBoard();
+        LOGGER.info("A számítógép lépett: jármű={}, lépésszám={}",
+                selectedMove.vehicleId(), selectedMove.steps());
 
         checkWinner();
 
@@ -273,5 +287,6 @@ public class Game {
 
         winner = winningPlayer;
         finished = true;
+        LOGGER.info("A játék véget ért. Győztes: {}", winningPlayer.getName());
     }
 }

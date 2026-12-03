@@ -43,6 +43,14 @@ class VehicleTest {
                 IllegalArgumentException.class,
                 () -> atTop.move(-1)
         );
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> vehicle.move(3)
+        );
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> vehicle.move(-3)
+        );
 
         assertThrows(
                 IllegalArgumentException.class,

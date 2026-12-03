@@ -6,7 +6,12 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 public class DatabaseManager {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(DatabaseManager.class);
 
     private final String databaseUrl;
 
@@ -35,6 +40,10 @@ public class DatabaseManager {
              Statement statement = connection.createStatement()) {
 
             statement.execute(sql);
+            LOGGER.info("Az adatbázis sikeresen inicializálva.");
+        } catch (SQLException exception) {
+            LOGGER.error("Nem sikerült inicializálni az adatbázist.", exception);
+            throw exception;
         }
     }
 
@@ -53,6 +62,11 @@ public class DatabaseManager {
 
             statement.setString(1, playerName);
             statement.executeUpdate();
+            LOGGER.info("A(z) {} játékos győzelme rögzítve.", playerName);
+        } catch (SQLException exception) {
+            LOGGER.error("Nem sikerült rögzíteni a(z) {} játékos győzelmét.",
+                    playerName, exception);
+            throw exception;
         }
     }
 
@@ -90,6 +104,10 @@ public class DatabaseManager {
             }
 
             System.out.println("============================");
+            LOGGER.info("A ranglista sikeresen lekérdezve.");
+        } catch (SQLException exception) {
+            LOGGER.error("Nem sikerült lekérdezni a ranglistát.", exception);
+            throw exception;
         }
     }
 

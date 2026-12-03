@@ -158,13 +158,23 @@ public class Board {
         return false;
     }
 
-    public Board moveVehicle(String vehicleId, int steps) {
+    private void validateStepCount(int steps) {
+        if (steps < -2 || steps > 2) {
+            throw new IllegalArgumentException(
+                    "Egyszerre legfeljebb 2 mezőt lehet lépni (-2 és 2 között)."
+            );
+        }
 
         if (steps == 0) {
             throw new IllegalArgumentException(
                     "A lépésszám nem lehet nulla."
             );
         }
+    }
+
+    public Board moveVehicle(String vehicleId, int steps) {
+
+        validateStepCount(steps);
 
         Vehicle selectedVehicle = null;
 
@@ -228,12 +238,7 @@ public class Board {
     public Board moveVehicle(String vehicleId, int steps, Exit exit) {
 
         Objects.requireNonNull(exit);
-
-        if (steps == 0) {
-            throw new IllegalArgumentException(
-                    "A lépésszám nem lehet nulla."
-            );
-        }
+        validateStepCount(steps);
 
         Vehicle selectedVehicle = null;
 
